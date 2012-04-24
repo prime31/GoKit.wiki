@@ -7,5 +7,3 @@ GoKit lets you tween any property on any object that is of type Color, float, in
     }
 
     Go.to( instanceOfMyClass, 3f, new TweenConfig().vector2Prop( "myVector", new Vector2( 3, 5 ) ) );
-
-
