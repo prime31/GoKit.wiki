@@ -1,5 +1,7 @@
 GoKit lets you code your tweens in quite a few different ways to provide maximum flexibility. In this wiki we will show some examples of a few of the different coding styles so that you can decide which one works best for you. The examples will cover two common situations: tweening an object to a new position and tweening the scale and rotation of an object simultaneously.
 
+Each style has it's own advantages and disadvantages. Using Extension methods is the least amount of code. Going the object oriented route lets you reuse your tween properties and TweenConfigs. Each situation has different requirements so use the code style that fits best for your situation.
+
 
 ## Tweening an object to a new position
 
