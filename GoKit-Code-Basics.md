@@ -15,8 +15,10 @@ GoKit lets you code your tweens in quite a few different ways to provide maximum
 
 ### Using an Object Orientated Approach
 
+    var positionProperty = new PositionTweenProperty( new Vector3( 10, 10, 10 ) );
+
     var config = new TweenConfig();
-    config.position( new Vector3( 10, 10, 10 ) );
+    config.addTweenProperty( positionProperty );
 
     var tween = new Tween( someTransform, 4f, config );
 
@@ -37,8 +39,11 @@ Extension methods do not cover this scenario. They are only useful in the case o
 
 ### Using an Object Orientated Approach
 
+    var positionProperty = new PositionTweenProperty( new Vector3( 10, 10, 10 ) );
+    var scaleProperty = new ScaleTweenProperty( new Vector3( 3f, 3f, 3f ) );
+		
     var config = new TweenConfig();
-    config.position( new Vector3( 10, 10, 10 ) );
-    config.scale( 3f );
+    config.addTweenProperty( positionProperty );
+    config.addTweenProperty( scaleProperty );
 
     var tween = new Tween( someTransform, 4f, config );
