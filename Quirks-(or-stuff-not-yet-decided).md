@@ -11,3 +11,10 @@ As an example, lets say we have a TweenFlow with 3 Tweens in it that ends up wit
 3. remove support for onComplete handlers inside TweenFlows (not sure how useful they will be at this point)
 
 Option 1 will cause animations to not be as smooth as they could be so it doesn't seem like a good solution. Option 2 leaves things in the current state which *may* cause some people confusion if they find the fringe case without having read this. Option 3 feels a bit heavy handed but begs the question: are onComplete handlers useful and required for TweenFlows?
+
+
+### DuplicatePropertyRuleTypes Discussion
+
+Currently, any Tweens whether running or not are checked when the duplicate property rule kicks in. This may or may not be the best strategy. One alternative would be to only check against Tweens that are currently running. This can have some unintended side effects as well though. In the event a position Tween is running on someObject and it is paused for a second then a new position Tween is added the duplicate property rule would not kick in if it only checked running Tweens. That may or may not be the desired effect.
+
+On the opposite spectrum, if the duplicate property rule doesn't ever check if a Tween is running (the current way it works) then it could remove Tweens that you have set to not be auto removed on completion that you may want to use again later. One way to work around that is to remove the Tween when it is complete (Go.removeTween) then re-add it when needed (Go.addTween). Another possibility is for GoKit to not destroy a Tween when it is removed and instead just remove it. That would allow you to simply re-add it at any time if you keep a reference to it around.
